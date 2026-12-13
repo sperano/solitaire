@@ -67,6 +67,12 @@ final class StatisticsUITests: SolitaireUITestCase {
         tap("winNewGameButton")
     }
 
+    func testAWinShowsTheStreakInTheStatusBar() {
+        XCTAssertFalse(element("streakLabel").exists, "no streak before the first win")
+        winCompletableGame()
+        XCTAssertEqual(label(of: "streakLabel"), "Win streak 1, longest 1")
+    }
+
     private func openBestScores() {
         openStatistics()
         scrollTo("bestScoresLink").tap()

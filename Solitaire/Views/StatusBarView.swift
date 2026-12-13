@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Moves, time, score and the game controls.
+/// Moves, time, score, win streaks and the game controls.
 struct StatusBarView: View {
     private static let itemSpacing: CGFloat = 12
     private static let horizontalPadding: CGFloat = 16
@@ -48,6 +48,19 @@ struct StatusBarView: View {
             stat(
                 score, icon: viewModel.scoringMode == .vegas ? "dollarsign.circle" : "star",
                 identifier: "scoreLabel", spoken: String(localized: "Score \(score)", comment: "The score")
+            )
+        }
+        if let streak = viewModel.streakRecord {
+            stat(
+                String(
+                    localized: "\(streak.currentStreak) / \(streak.longestStreak)",
+                    comment: "Status bar: the current win streak / the longest win streak"
+                ),
+                icon: "flame", identifier: "streakLabel",
+                spoken: String(
+                    localized: "Win streak \(streak.currentStreak), longest \(streak.longestStreak)",
+                    comment: "Spoken win streaks of the draw mode in play"
+                )
             )
         }
     }

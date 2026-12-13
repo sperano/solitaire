@@ -106,6 +106,7 @@ them. Never add a dependency or feature that sends data anywhere.
   `statsLongestStreak` with the value as accessibility value (`none` when
   empty); labels
   `movesLabel`, `timeLabel` (absent in untimed mode), `scoreLabel` (absent without scoring),
+  `streakLabel` (current / longest win streak of the draw mode in play, absent until its first win),
   `winSummary`, `winScore`, `noHintLabel` (shown when a hint finds no useful
   move); the `winOverlay` container. Cards a hint points at, and the stock
   when the hint is to draw, carry the `isSelected` accessibility trait. The waste, foundations and tableau columns are
