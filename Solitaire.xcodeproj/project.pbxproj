@@ -25,6 +25,7 @@
 		2E43C3ABF73A3F6135909CFD /* SnapshotTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3199DB740678ACB66C2EC57 /* SnapshotTestCase.swift */; };
 		2F235689CB965D911C050D6B /* StatisticsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8076BAD83F0492AE4492CFF7 /* StatisticsModel.swift */; };
 		31976B244238A5A17937B2E7 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 248639B7013782EEA15EEEEE /* SnapshotTesting */; };
+		337DF412545B5E646F4B8D85 /* StreakTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 952577D0573F2D4BACDCB22D /* StreakTextTests.swift */; };
 		37A9E47E968DC374A56887D5 /* TableColours.swift in Sources */ = {isa = PBXBuildFile; fileRef = 344FF9B8357C712E00C4650D /* TableColours.swift */; };
 		38460804E2B29B64FFC559CC /* GameCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52758A00445E17A5A14FD5E0 /* GameCommands.swift */; };
 		38AB843E0566EBAA6B7C7C01 /* MotionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21BAFB1C5226D95A0D7E50F5 /* MotionTests.swift */; };
@@ -63,6 +64,7 @@
 		7E1A80A6194D7A72E51EA9B6 /* DealSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17AC80023FBE681BF3172F3F /* DealSearchTests.swift */; };
 		7EE666DA6B88B3E801A67CBC /* LayoutUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D0B09A70B53E35008291D75 /* LayoutUITests.swift */; };
 		846918A13193C370936F37DE /* HintAnnouncementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E660BC8591F292528636EC7F /* HintAnnouncementTests.swift */; };
+		84BF677B9A1903FD1B2B66F6 /* StreakText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15CD7A70D0DF5F98F8CEA605 /* StreakText.swift */; };
 		85A55743DC993674365CFDCC /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D67F7911E127A089B8FC962 /* GameView.swift */; };
 		89EDDC15B1068421FD04B16F /* TestClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C950F28864755D303F03118 /* TestClock.swift */; };
 		8A0AB14B1435E3040905A7E8 /* TopRowLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61662E5150153BA2E80F8CE /* TopRowLayoutTests.swift */; };
@@ -172,6 +174,7 @@
 		0DACB95C12FC761D37AC7B87 /* GameViewModel+Accessibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GameViewModel+Accessibility.swift"; sourceTree = "<group>"; };
 		10470C052B6015F3E635242B /* TestFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestFixtures.swift; sourceTree = "<group>"; };
 		11085BFFF3256C20BDD70059 /* CardStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStyle.swift; sourceTree = "<group>"; };
+		15CD7A70D0DF5F98F8CEA605 /* StreakText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakText.swift; sourceTree = "<group>"; };
 		17AC80023FBE681BF3172F3F /* DealSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealSearchTests.swift; sourceTree = "<group>"; };
 		1B2B34F7B5FA290B9B7404AD /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
 		1E02E66D4C947CC161AFB049 /* JSONFileStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONFileStorage.swift; sourceTree = "<group>"; };
@@ -243,6 +246,7 @@
 		940C8AE8C5124EA6F340986A /* CascadePhysicsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CascadePhysicsTests.swift; sourceTree = "<group>"; };
 		941867F983BA26C752B76FD0 /* StatisticsModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsModelTests.swift; sourceTree = "<group>"; };
 		942057C3D489DB52DBF7854A /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		952577D0573F2D4BACDCB22D /* StreakTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakTextTests.swift; sourceTree = "<group>"; };
 		9B40F3830529279F8FF4016C /* SoundsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundsTests.swift; sourceTree = "<group>"; };
 		9BC2701B9E4C6572F6ECE1DD /* DealNumber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealNumber.swift; sourceTree = "<group>"; };
 		9CA3C2AC1F7EF071160AEF14 /* TimeFormatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeFormatTests.swift; sourceTree = "<group>"; };
@@ -451,6 +455,7 @@
 				9B40F3830529279F8FF4016C /* SoundsTests.swift */,
 				941867F983BA26C752B76FD0 /* StatisticsModelTests.swift */,
 				C34371B9257945500E88A16E /* StatisticsStoreTests.swift */,
+				952577D0573F2D4BACDCB22D /* StreakTextTests.swift */,
 				709A1F66573EEABC55DC364E /* TableAppearanceTests.swift */,
 				AEE3943C628A7A4ABE34C15C /* TableColoursTests.swift */,
 				0C950F28864755D303F03118 /* TestClock.swift */,
@@ -540,6 +545,7 @@
 				6AFAC4CFC0091637EFD8EF62 /* Sounds.swift */,
 				8076BAD83F0492AE4492CFF7 /* StatisticsModel.swift */,
 				02F21B189AE3E496FAD43D4C /* StatisticsStore.swift */,
+				15CD7A70D0DF5F98F8CEA605 /* StreakText.swift */,
 				69F6E6B0C3C7F251BA7D3D22 /* TableAppearance.swift */,
 				035480A94AEF3063E1CCAA06 /* TimeFormat.swift */,
 			);
@@ -752,6 +758,7 @@
 				AB2014E78153ACEF14E6CE9C /* StatisticsStore.swift in Sources */,
 				9CF7AAE057CB54267E0C30DF /* StatisticsView.swift in Sources */,
 				D990B3AEB5325A2848C49FA1 /* StatusBarView.swift in Sources */,
+				84BF677B9A1903FD1B2B66F6 /* StreakText.swift in Sources */,
 				4C02980A395763B4A610F670 /* TableAppearance.swift in Sources */,
 				37A9E47E968DC374A56887D5 /* TableColours.swift in Sources */,
 				D78FD80EAF214C0C991ABE51 /* TableauColumnView.swift in Sources */,
@@ -825,6 +832,7 @@
 				FE06547B080154E2AF07BD35 /* SoundsTests.swift in Sources */,
 				065FE93690D81108D276D615 /* StatisticsModelTests.swift in Sources */,
 				57BEBB78747D1EFC64BD3E2C /* StatisticsStoreTests.swift in Sources */,
+				337DF412545B5E646F4B8D85 /* StreakTextTests.swift in Sources */,
 				43C19A73606C8AE7A69D88A5 /* TableAppearanceTests.swift in Sources */,
 				00C6604730B0AD348178A2B8 /* TableColoursTests.swift in Sources */,
 				89EDDC15B1068421FD04B16F /* TestClock.swift in Sources */,

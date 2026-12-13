@@ -101,6 +101,12 @@ final class GameViewModel {
     var scoringMode: ScoringMode { game.scoringMode }
     /// The seed of the current deal, which players see, share and type to play it again.
     var dealNumber: UInt64 { game.state.seed }
+    /// The statistics of the draw mode in play, whose win streaks the status bar shows;
+    /// nil until that mode's first win, so a player who never won sees no empty streak.
+    var streakRecord: StatisticsRecord? {
+        let record = statistics.statistics[game.drawMode]
+        return record.longestStreak > 0 ? record : nil
+    }
 
     /// The engine's score, plus the standard time bonus once a timed game is won.
     var score: Int {
