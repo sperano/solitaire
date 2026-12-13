@@ -51,16 +51,10 @@ struct StatusBarView: View {
             )
         }
         if let streak = viewModel.streakRecord {
+            let (current, longest) = (streak.currentStreak, streak.longestStreak)
             stat(
-                String(
-                    localized: "\(streak.currentStreak) / \(streak.longestStreak)",
-                    comment: "Status bar: the current win streak / the longest win streak"
-                ),
-                icon: "flame", identifier: "streakLabel",
-                spoken: String(
-                    localized: "Win streak \(streak.currentStreak), longest \(streak.longestStreak)",
-                    comment: "Spoken win streaks of the draw mode in play"
-                )
+                StreakText.shown(current: current, longest: longest), icon: "flame", identifier: "streakLabel",
+                spoken: StreakText.spoken(current: current, longest: longest)
             )
         }
     }

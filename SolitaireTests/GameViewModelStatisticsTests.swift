@@ -197,7 +197,7 @@ final class GameViewModelStatisticsTests: XCTestCase {
         XCTAssertEqual(streak.longestStreak, 1)
     }
 
-    func testALossEndsTheStreakButKeepsTheLongest() throws {
+    func testAGameInProgressShowsTheStreakGoingIntoIt() throws {
         let model = makeModel(resuming: SavedGame(
             game: try Game.oneMoveFromWinning(),
             elapsedSeconds: Self.winningSeconds
@@ -205,14 +205,43 @@ final class GameViewModelStatisticsTests: XCTestCase {
         try playLastMove(model)
         model.newGame()
         model.draw()
+
+        let during = try XCTUnwrap(model.streakRecord)
+        XCTAssertEqual(during.currentStreak, 1, "an unfinished game is not a loss yet")
+        XCTAssertEqual(during.longestStreak, 1)
+
         model.newGame()
 
-        let streak = try XCTUnwrap(model.streakRecord)
-        XCTAssertEqual(streak.currentStreak, 0)
+        let after = try XCTUnwrap(model.streakRecord)
+        XCTAssertEqual(after.currentStreak, 0, "abandoning it ends the streak")
+        XCTAssertEqual(after.longestStreak, 1)
+    }
+
+    func testTheStreakShownIsTheDrawModeOfTheGameNotTheSetting() throws {
+        let drawOne = makeModel(resuming: SavedGame(
+            game: try Game.oneMoveFromWinning(drawMode: .one),
+            elapsedSeconds: Self.winningSeconds
+        ))
+        try playLastMove(drawOne)
+        settings.drawMode = .three
+        XCTAssertEqual(drawOne.streakRecord?.currentStreak, 1, "the won Draw 1 game is still in play")
+
+        settings.drawMode = .one
+        let drawThree = makeModel(resuming: SavedGame(
+            game: try Game.oneMoveFromWinning(drawMode: .three),
+            elapsedSeconds: Self.winningSeconds
+        ))
+        XCTAssertNil(drawThree.streakRecord, "no Draw 3 game was won yet, whatever the setting")
+
+        try playLastMove(drawThree)
+
+        XCTAssertEqual(recorded[.three].currentStreak, 1)
+        let streak = try XCTUnwrap(drawThree.streakRecord)
+        XCTAssertEqual(streak.currentStreak, 1)
         XCTAssertEqual(streak.longestStreak, 1)
     }
 
-    func testTheStreakShownIsTheDrawModeInPlay() throws {
+    func testANewGameShowsTheStreakOfTheNewDrawMode() throws {
         let model = makeModel(resuming: SavedGame(
             game: try Game.oneMoveFromWinning(),
             elapsedSeconds: Self.winningSeconds

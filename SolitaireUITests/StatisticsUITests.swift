@@ -73,6 +73,16 @@ final class StatisticsUITests: SolitaireUITestCase {
         XCTAssertEqual(label(of: "streakLabel"), "Win streak 1, longest 1")
     }
 
+    /// Current and longest differ, so the label shows which number is which.
+    func testALossAfterAWinKeepsTheLongestStreak() {
+        winCompletableGame()
+        tap("stock")
+        XCTAssertEqual(moves, "1")
+        tap("newGameButton")
+        tap("confirmNewGameButton")
+        XCTAssertEqual(label(of: "streakLabel"), "Win streak 0, longest 1")
+    }
+
     private func openBestScores() {
         openStatistics()
         scrollTo("bestScoresLink").tap()
