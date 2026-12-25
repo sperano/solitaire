@@ -1,7 +1,8 @@
-# The checks, as CI runs them: lint and the engine tests (brew install swiftlint swiftformat), the
-# String Catalog, and the app's build, unit, snapshot and UI tests on the simulators.
+# The checks, as CI runs them: lint, the shell scripts' tests and the engine tests (brew install
+# swiftlint swiftformat), the String Catalog, and the app's build, unit, snapshot and UI tests on
+# the simulators.
 .PHONY: lint format strings check-strings coverage check-project build unit snapshot record-snapshots \
-	ui ipad app-coverage
+	ui ipad app-coverage testflight test-scripts
 
 # Recipes use pipefail so a test failure is not lost in the pipe to the formatter.
 SHELL := /bin/bash
@@ -102,3 +103,13 @@ app-coverage:
 	xcrun xcresulttool merge $(RESULTS)/unit.xcresult $(RESULTS)/snapshot.xcresult $(RESULTS)/ui.xcresult \
 		--output-path $(RESULTS)/iphone.xcresult
 	Scripts/coverage.sh app $(RESULTS)/iphone.xcresult
+
+# An ad hoc signed Release archive of the app at $MACTEST_ARCHIVE_PATH, build number
+# $MACTEST_BUILD_NUMBER (Scripts/archive-testflight.sh): `mactest run testflight` sets both, then
+# uploads the archive to TestFlight (internal testers only) from a VM that holds the key.
+testflight:
+	Scripts/archive-testflight.sh
+
+# The shell scripts' own tests, over stubs: no Xcode needed.
+test-scripts:
+	Scripts/archive-testflight_test.sh
