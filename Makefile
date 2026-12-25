@@ -1,5 +1,6 @@
-# The checks, as CI runs them: lint and the engine tests (brew install swiftlint swiftformat), the
-# String Catalog, and the app's build, unit, snapshot and UI tests on the simulators.
+# The checks, as CI runs them: lint, the shell scripts' tests and the engine tests (brew install
+# swiftlint swiftformat), the String Catalog, and the app's build, unit, snapshot and UI tests on
+# the simulators.
 .PHONY: lint format strings check-strings coverage check-project build unit snapshot record-snapshots \
 	ui ipad app-coverage testflight test-scripts
 

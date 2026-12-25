@@ -315,6 +315,9 @@ Each release:
 # Formatting and lint, as CI checks them; `make format` rewrites what SwiftFormat can fix
 make lint
 
+# The shell scripts' tests, over a stub xcodebuild (CI runs them in its lint job)
+make test-scripts
+
 # Engine, fast, no simulator needed
 cd SolitaireKit && swift test
 
