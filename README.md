@@ -301,6 +301,7 @@ Each release:
 | `PRIVACY.md`, `PRIVACY.fr-CA.md`, `PRIVACY.es.md`, `PRIVACY.de.md`, `PRIVACY.it.md`, `PRIVACY.ja.md`, `PRIVACY.ko.md`, `PRIVACY.pt-BR.md`, `PRIVACY.zh-Hans.md`, `PRIVACY.nl.md` | The privacy policy the App Store listing links to. |
 | `Scripts/string-catalog.sh` | Syncs or checks the String Catalog against the strings the compiler extracted (`make strings`, `make check-strings`). |
 | `Scripts/coverage.sh` | Line coverage as a table: the engine's, with its minimum (`make coverage`), or the app's from a test result bundle. CI puts both in the job summary. |
+| `Scripts/archive-testflight.sh` | The ad hoc signed archive `mactest run testflight` uploads to TestFlight for internal testers (`make testflight`); its tests run with `make test-scripts`. |
 | `Scripts/screenshots.sh` | Takes the App Store screenshots (see Releasing). |
 | `Scripts/upload-listing.sh`, `AppStore/Deliverfile` | Uploads the App Store listing with fastlane deliver (see Releasing). |
 | `project.yml` | xcodegen definition of the Xcode project. |

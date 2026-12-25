@@ -30,6 +30,8 @@ jobs:
         run: swiftformat --lint --reporter github-actions-log .
       - name: SwiftLint
         run: swiftlint lint --strict --reporter github-actions-logging
+      - name: Script tests
+        run: make test-scripts
 
   engine:
     name: SolitaireKit tests
