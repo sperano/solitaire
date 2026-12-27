@@ -233,7 +233,12 @@ them. Never add a dependency or feature that sends data anywhere.
 - Releases: `MARKETING_VERSION` in `project.yml` is the version (three
   numbers); pushing the tag `v<version>` on `main` runs `release.yml`, which
   uploads to TestFlight with the run number as the build number. Never set
-  `CURRENT_PROJECT_VERSION` by hand. `Scripts/screenshots.sh` takes the store
+  `CURRENT_PROJECT_VERSION` by hand. `make testflight`
+  (`Scripts/archive-testflight.sh`) is mactest's TestFlight target: an ad hoc
+  signed Release archive at `$MACTEST_ARCHIVE_PATH` with
+  `$MACTEST_BUILD_NUMBER` as its build number, which `mactest run testflight`
+  uploads for internal testers; run it only when a build on the phone is
+  asked for. `Scripts/screenshots.sh` takes the store
   screenshots through `ScreenshotUITests` (skipped in normal runs); a new
   screen worth showing gets a shot there. `Scripts/upload-listing.sh` uploads
   the listing with fastlane deliver (`AppStore/Deliverfile`, Gemfile pinned,
